@@ -108,7 +108,7 @@ Find the function/class/topic below, then **read the listed file** under `refere
 - `docs/api/aggregations/standardized_moment.md` — **otp.agg.standardized_moment** — Computes the standardized moment of a column to degree k over each bucket; reach for skewness- or higher-moment-style aggregation
 - `docs/api/aggregations/stddev.md` — **otp.agg.stddev** — Computes standard deviation over a column or operation, with running windows, fixed buckets, grouping, and flexible bucket-end conditions
 - `docs/api/aggregations/sum.md` — **otp.agg.sum** — Computes the sum of a column or per-tick operation, used for bucketed, running, or grouped aggregations
-- `docs/api/aggregations/tw_average.md` — **otp.agg.tw_average** — Computes time-weighted average of a column or operation; use it when averaging values by elapsed time across buckets or running windows
+- `docs/api/aggregations/tw_average.md` — **otp.agg.tw_average** — Time-weighted average (TWAP) of a column or operation; use it to average values by elapsed time across buckets or running windows
 - `docs/api/aggregations/variance.md` — **otp.agg.variance** — Computes biased or unbiased variance over a column or operation, when you need bucketed or running dispersion aggregation
 - `docs/api/aggregations/vwap.md` — **otp.agg.vwap** — Returns volume weighted average price from price and size columns, used when you need VWAP over buckets or running windows
 

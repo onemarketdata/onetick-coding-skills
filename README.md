@@ -66,3 +66,11 @@ onetick-coding-skills/                         (this repo = the marketplace)
 
 To add more OneTick skills later, drop another plugin under `plugins/<name>/` and add an entry to
 `.claude-plugin/marketplace.json`.
+
+## Consumers that pin a version
+
+- **Support Assistant** (`solutions/py-onetick/support-assistant`) gives its agent this skill as the
+  `document_sources/onetick-coding-skills` submodule, pinned at tag `last-combined-with-surv` (`cadd0a3`) — the
+  last version with the surveillance material (LLM-1685). Do not move or delete that tag; changes here reach the
+  Support Assistant only when its submodule is bumped. It cannot execute code, so it skips the workflow's "Run
+  it and iterate" step.
