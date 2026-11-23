@@ -4,7 +4,14 @@ A Claude Code **plugin marketplace** delivering OneTick coding skills. Currently
 
 | Plugin | What it does |
 |---|---|
-| **onetick-py-coding** | Write, debug, and review `onetick.py` (`otp`) code against the OneTick tick database. Bundles the full onetick-py API reference (every function/class/method as a lookup-able markdown file), curated examples, and the coding rules that prevent common mistakes. |
+| **onetick-py-coding** | Write, debug, and review `onetick.py` (`otp`) code against the OneTick tick database, and set up onetick-py to work with OneTick Cloud. Bundles the full onetick-py API reference (every function/class/method as a lookup-able markdown file), curated examples, and the coding rules that prevent common mistakes. |
+
+The plugin contains two skills:
+
+| Skill | Triggers on |
+|---|---|
+| `onetick-py-coding` | Writing / fixing / optimizing `onetick.py` code. |
+| `onetick-py-webapi-configuration` | Installing and configuring onetick-py for OneTick Cloud (WebAPI): Python/venv setup, `onetick-py[webapi]` install, persistent `OTP_*` config, first-run check. |
 
 ## Install (end users)
 
@@ -37,6 +44,11 @@ After install, the `onetick-py-coding` skill triggers automatically whenever you
 or fix OneTick / `onetick.py` code. Verify it's loaded with `/plugin` (Manage plugins) or by asking
 an otp question and watching it consult the bundled reference.
 
+To set up a `onetick-py` environment for OneTick Cloud, ask *"configure me onetick-py to work with OneTick Cloud"* —
+the `onetick-py-webapi-configuration` skill walks you through venv setup, install, and config, then runs a
+demo query. It asks before changing your environment and pauses while you fill in your Client ID /
+Secret yourself.
+
 > Gotchas: the bare `owner/repo` form only works for GitHub; for self-hosted GitLab use the full
 > git URL **with the `.git` suffix** (without it, Claude Code treats the URL as a direct
 > `marketplace.json` link — the cause of *"Invalid marketplace schema from URL"*).
@@ -52,16 +64,19 @@ onetick-coding-skills/                         (this repo = the marketplace)
         ├── .claude-plugin/
         │   └── plugin.json                      # plugin manifest
         └── skills/
-            └── onetick-py-coding/               (the skill)
-                ├── SKILL.md                     # entry point: workflow + when to use
-                ├── coding-rules.md              # distilled otp coding rules ("avoid common mistakes")
-                ├── INDEX.md                     # index of all 548 reference files (title + purpose)
-                ├── reference/
-                │   ├── docs/                     # onetick-py API reference + guides (auto-generated)
-                │   └── examples/                 # curated, hand-written onetick.py examples
-                └── scripts/
-                    ├── build_index.py            # regenerates INDEX.md
-                    └── sync.sh                   # maintainer: refresh reference from upstream
+            ├── onetick-py-coding/               (the coding skill)
+            │   ├── SKILL.md                     # entry point: workflow + when to use
+            │   ├── coding-rules.md              # distilled otp coding rules ("avoid common mistakes")
+            │   ├── INDEX.md                     # index of all 548 reference files (title + purpose)
+            │   ├── reference/
+            │   │   ├── docs/                     # onetick-py API reference + guides (auto-generated)
+            │   │   └── examples/                 # curated, hand-written onetick.py examples
+            │   └── scripts/
+            │       ├── build_index.py            # regenerates INDEX.md
+            │       └── sync.sh                   # maintainer: refresh reference from upstream
+            └── onetick-py-webapi-configuration/ (the setup skill)
+                └── SKILL.md                     # install `onetick-py` for OneTick Cloud workflow
+                                                 # (links into ../onetick-py-coding/reference/)
 ```
 
 To add more OneTick skills later, drop another plugin under `plugins/<name>/` and add an entry to
