@@ -22,7 +22,15 @@ def first_stage_query() -> otp.Source:
     orders = otp.DataSource(db=ORDERS_DB, tick_type='ORDER',
                             schema={'MD_DB': str, 'MD_SYMBOL': str})
     orders = orders.first()
-    orders['SYMBOL_NAME'] = orders.Symbol.name   # FSQ must define SYMBOL_NAME
+    # FSQ must define SYMBOL_NAME
+    orders = orders.table(strict=False, SYMBOL_NAME=otp.string[128](''))
+    # field SYMBOL_NAME can already be present in ORDER_DB, in this case we use it
+    # otherwise we get it from the previous stage (otp.Symbols below)
+    orders['SYMBOL_NAME'] = orders.apply(
+        lambda tick: orders['SYMBOL_NAME']
+        if orders['SYMBOL_NAME'] != ''
+        else orders.Symbol.name
+    )
     return otp.merge(orders, symbols=otp.Symbols(db=ORDERS_DB))
 
 def main_query(symbol) -> otp.Source:
