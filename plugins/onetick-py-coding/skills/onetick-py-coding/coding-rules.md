@@ -412,7 +412,15 @@ bars/VWAP/OHLC, TRD×QTE alignment, option greeks / vol-surface, multi-symbol sc
       orders = otp.DataSource(db='SOME_ORDERS_DB', tick_type='ORDER',
                               schema={'MD_DB': str, 'MD_SYMBOL': str})
       orders = orders.first()
-      orders['SYMBOL_NAME'] = orders.Symbol.name  # FSQ must define the ticker to process
+      # FSQ must define SYMBOL_NAME
+      orders = orders.table(strict=False, SYMBOL_NAME=otp.string[128](''))
+      # field SYMBOL_NAME can already be present in SOME_ORDERS_DB, in this case we use it
+      # otherwise we get it from the previous stage (otp.Symbols below)
+      orders['SYMBOL_NAME'] = orders.apply(
+          lambda tick: orders['SYMBOL_NAME']
+          if orders['SYMBOL_NAME'] != ''
+          else orders.Symbol.name
+      )
       return otp.merge(orders, symbols=otp.Symbols(db='SOME_ORDERS_DB'))
 
   def main_query_logic(symbol) -> otp.Source:
