@@ -1,0 +1,17 @@
+{
+  "name": "onetick-coding-skills",
+  "owner": {
+    "name": "OneTick LLM Team",
+    "email": "aleksander.serechenko@onetick.com"
+  },
+  "metadata": {
+    "description": "OneTick coding skills for Claude Code — onetick.py (otp) API reference, curated examples, and the coding rules that prevent common mistakes."
+  },
+  "plugins": [
+    {
+      "name": "onetick-py-coding",
+      "source": "plugins/onetick-py-coding",
+      "description": "Write, debug, and review onetick.py (otp) code against the OneTick tick database. Bundles the full onetick-py API reference (every function/class/method), curated examples, distilled coding rules, and a server-side performance-patterns catalogue (compute in OneTick, not offload-to-pandas)."
+    }
+  ]
+}

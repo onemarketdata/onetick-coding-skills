@@ -1,6 +1,6 @@
 # onetick-coding-skills
 
-A Claude Code **plugin marketplace** delivering OneTick coding skills. Currently ships one plugin:
+A **plugin marketplace** for Claude Code, Codex and Cursor delivering OneTick coding skills. Currently ships one plugin:
 
 | Plugin | What it does |
 |---|---|
@@ -14,6 +14,8 @@ The plugin contains two skills:
 | `onetick-py-webapi-configuration` | Installing and configuring onetick-py for OneTick Cloud (WebAPI): Python/venv setup, `onetick-py[webapi]` install, persistent `OTP_*` config, first-run check. |
 
 ## Install (end users)
+
+### Claude Code
 
 In Claude Code, add the marketplace then install the plugin. **Use a full git URL ending in `.git`**
 (the bare `owner/repo` shorthand is GitHub-only, and a URL without `.git` is treated as a direct
@@ -53,16 +55,48 @@ Secret yourself.
 > git URL **with the `.git` suffix** (without it, Claude Code treats the URL as a direct
 > `marketplace.json` link — the cause of *"Invalid marketplace schema from URL"*).
 
+### Codex
+
+Codex reads this marketplace's Claude manifests as they are. In a terminal:
+
+```
+codex plugin marketplace add onemarketdata/onetick-coding-skills
+codex plugin add onetick-py-coding@onetick-coding-skills
+```
+
+Or interactively: run `codex`, then `/plugins`, pick **onetick-coding-skills** and install `onetick-py-coding`. The
+skills load in the next Codex session. To update: `codex plugin marketplace upgrade onetick-coding-skills`. To
+remove: `codex plugin remove onetick-py-coding@onetick-coding-skills`.
+
+### Cursor
+
+Clone the repo and copy the plugin folder into `~/.cursor/plugins/local/` (copy, don't symlink: Cursor ignores
+symlinks to folders outside that directory).
+
+```
+git clone git@github.com:onemarketdata/onetick-coding-skills.git
+mkdir -p ~/.cursor/plugins/local
+cp -r onetick-coding-skills/plugins/onetick-py-coding ~/.cursor/plugins/local/
+```
+
+Then run **Developer: Reload Window** (`Ctrl/Cmd+Shift+P`). To update, `git pull` and copy again.
+
+Both skills are plain skills with no hooks, agents or MCP servers, so they work the same in all three tools.
+
 ## What's inside
 
 ```
 onetick-coding-skills/                         (this repo = the marketplace)
 ├── .claude-plugin/
-│   └── marketplace.json                        # marketplace manifest (lists plugins)
+│   └── marketplace.json                        # marketplace manifest (lists plugins); Codex reads it too
+├── .cursor-plugin/
+│   └── marketplace.json                        # the same marketplace for Cursor
 └── plugins/
     └── onetick-py-coding/                       (a plugin)
         ├── .claude-plugin/
-        │   └── plugin.json                      # plugin manifest
+        │   └── plugin.json                      # plugin manifest: name, version, description
+        ├── .cursor-plugin/
+        │   └── plugin.json                      # Cursor manifest: name only
         └── skills/
             ├── onetick-py-coding/               (the coding skill)
             │   ├── SKILL.md                     # entry point: workflow + when to use
@@ -80,7 +114,9 @@ onetick-coding-skills/                         (this repo = the marketplace)
 ```
 
 To add more OneTick skills later, drop another plugin under `plugins/<name>/` and add an entry to
-`.claude-plugin/marketplace.json`.
+`.claude-plugin/marketplace.json`. For Cursor, also add `plugins/<name>/.cursor-plugin/plugin.json` with the
+`name` only, and an entry with `name`, `source` and the same `description` to `.cursor-plugin/marketplace.json`.
+Codex needs nothing more. `python3 tools/check_manifests.py` (CI job `manifests-check`) checks all three agree.
 
 ## Consumers that pin a version
 
